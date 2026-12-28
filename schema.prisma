@@ -1,0 +1,64 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SHOP_MANAGER
+  COUNTER
+  KARKHANA
+  VIEWER
+}
+
+model Company {
+  id       String    @id @default(uuid())
+  name     String
+  outlets  Outlet[]
+  stations Station[]
+  staff    Staff[]
+}
+
+model Outlet {
+  id        String    @id @default(uuid())
+  companyId String    @map("company_id")
+  code      String
+  name      String
+  active    Boolean   @default(true)
+  company   Company   @relation(fields: [companyId], references: [id])
+  stations  Station[]
+  staff     Staff[]
+
+  @@unique([companyId, code])
+  @@unique([id, companyId])
+}
+
+model Station {
+  id        String  @id @default(uuid())
+  companyId String  @map("company_id")
+  outletId  String  @map("outlet_id")
+  name      String
+  active    Boolean @default(true)
+  company   Company @relation(fields: [companyId], references: [id])
+  // Both columns together, so a station cannot point at another company's outlet
+  outlet    Outlet  @relation(fields: [outletId, companyId], references: [id, companyId])
+
+  @@unique([outletId, name])
+}
+
+model Staff {
+  id           String  @id @default(uuid())
+  companyId    String  @map("company_id")
+  outletId     String? @map("outlet_id") // null for administrators
+  login        String  @unique
+  passwordHash String  @map("password_hash")
+  role         Role
+  active       Boolean @default(true)
+  company      Company @relation(fields: [companyId], references: [id])
+  outlet       Outlet? @relation(fields: [outletId, companyId], references: [id, companyId])
+}

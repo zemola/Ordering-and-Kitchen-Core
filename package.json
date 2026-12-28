@@ -1,0 +1,27 @@
+{
+  "name": "tableturn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:push": "prisma db push",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "6.19.0",
+    "@prisma/client": "6.19.0",
+    "argon2": "0.44.0",
+    "express": "5.1.0",
+    "jsonwebtoken": "9.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.3",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "22.15.0",
+    "@types/supertest": "6.0.3",
+    "prisma": "6.19.0",
+    "supertest": "7.1.4",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}
