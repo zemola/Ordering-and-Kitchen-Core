@@ -119,3 +119,6 @@ See [`Five_Owned_Areas.md`](./Five_Owned_Areas.md) for area ownership. Per BRD A
 - All changes go through reviewed pull requests on this single repository.
 - Automated typecheck, build, and tests run via GitHub Actions on every PR.
 - Record client answers that affect the build in the repository decision log with their dates.
+
+
+Note: some project files were uploaded to the root folder and may need to move into backend/.
